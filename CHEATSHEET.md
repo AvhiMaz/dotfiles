@@ -262,8 +262,8 @@ The mouse is off, so selection is keyboard only.
 
 | Key             | Plugin | Does                                                          |
 | --------------- | ------ | ------------------------------------------------------------- |
-| `M-v`           | tmux   | Enter copy mode, no prefix (crmux scroll mode inside crmux)   |
-| prefix `v`      | tmux   | Enter copy mode (crmux scroll mode inside crmux)              |
+| `M-v`           | tmux   | Enter copy mode, no prefix                                    |
+| prefix `v`      | tmux   | Enter copy mode                                               |
 | `v`             | tmux   | Start selection                                               |
 | `V`             | tmux   | Select whole lines                                            |
 | `<C-v>`         | tmux   | Toggle block selection                                        |
@@ -275,23 +275,23 @@ The mouse is off, so selection is keyboard only.
 `y` pipes to `pbcopy` on macOS and `xclip` on Linux. Over ssh, nvim yanks travel
 by OSC 52 instead.
 
-### crmux
+### ccmux
 
-Sidebar for Claude Code sessions, from [my fork](https://github.com/AvhiMaz/crmux).
+Claude Code session dashboard, from [ccmux](https://github.com/epilande/ccmux).
 
-| Key                       | Plugin | Does                                                  |
-| ------------------------- | ------ | ----------------------------------------------------- |
-| `j` / `k`                 | crmux  | Next, previous session                                |
-| `1` to `9`                | crmux  | Select session by number                              |
-| `t`                       | crmux  | Back to the previously selected session               |
-| `i`                       | crmux  | Type into the selected session, `<Esc>` to stop       |
-| `s`                       | crmux  | Switch to the session's real window                   |
-| `y`                       | crmux  | Copy mode in the session, back to crmux when done     |
-| `<C-u>`                   | crmux  | Scroll mode: `j/k`, `<C-u>/<C-d>`, `gg`, `G`, `<Esc>` |
-| `b`                       | crmux  | Hide or show the session list                         |
-| `v`                       | crmux  | Cycle preview layout                                  |
-| `e`                       | crmux  | Set a title for the session                           |
-| `?` / `q`                 | crmux  | Help, quit                                            |
+| Key                 | Plugin | Does                                                   |
+| ------------------- | ------ | ------------------------------------------------------ |
+| `M-d`               | tmux   | Jump to the ccmux dashboard, open one if none runs     |
+| prefix `a` / `M-a`  | tmux   | ccmux picker in a popup                                |
+| prefix `b`          | tmux   | Toggle the ccmux sidebar in every window               |
+| `M-s`               | tmux   | sesh session picker, no prefix                         |
+| `M-j` / `M-k`       | tmux   | Next, previous tmux session                            |
+| `j` / `k`           | ccmux  | Next, previous session                                 |
+| `<CR>`              | ccmux  | Jump to the session's real pane                        |
+| `P`                 | ccmux  | Toggle the preview                                     |
+| `<Tab>`             | ccmux  | Type into the previewed session                        |
+| `<C-d>` / `<C-u>`   | ccmux  | Scroll the preview                                     |
+| `/`                 | ccmux  | Fuzzy search sessions                                  |
 
 ## Ghostty
 
