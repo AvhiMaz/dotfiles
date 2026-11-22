@@ -10,5 +10,5 @@ done < <(tmux list-panes -a -F '#{pane_id} #{pane_pid}')
 if [ -n "$target" ]; then
   tmux switch-client -c "$client" -t "$target"
 else
-  tmux new-window -n ccmux "ccmux picker --persistent --preview"
+  tmux new-window -n ccmux "ccmux picker --persistent"
 fi

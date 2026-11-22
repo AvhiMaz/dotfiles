@@ -85,7 +85,7 @@ brew install ccmux
 ccmux setup
 ```
 
-`M-d` jumps to the ccmux dashboard (`ccmux picker --persistent --preview`) from
+`M-d` jumps to the ccmux dashboard (`ccmux picker --persistent`) from
 any window or session, and opens one if none is running. prefix `a` and `M-a`
 open the picker in a popup, prefix `b` toggles the ccmux sidebar. The keys are
 in [CHEATSHEET.md](CHEATSHEET.md).
