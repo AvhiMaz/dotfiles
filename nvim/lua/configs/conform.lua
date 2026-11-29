@@ -12,6 +12,7 @@ local options = {
     json = { "prettier" },
     jsonc = { "prettier" },
     markdown = { "prettier" },
+    mdx = { "prettier" },
   },
 
   format_on_save = {

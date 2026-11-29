@@ -107,4 +107,14 @@ vim.lsp.config("clangd", {
   },
 })
 
-vim.lsp.enable { "html", "cssls", "jsonls", "ts_ls", "tailwindcss", "eslint", "gopls", "clangd" }
+vim.lsp.config("mdx_analyzer", {
+  on_attach = on_attach,
+  capabilities = capabilities,
+  before_init = function(_, config)
+    local tsdk = vim.fs.find("node_modules/typescript/lib", { path = config.root_dir, upward = true })[1]
+    config.init_options.typescript.tsdk = tsdk
+      or vim.fn.stdpath "data" .. "/mason/packages/typescript-language-server/node_modules/typescript/lib"
+  end,
+})
+
+vim.lsp.enable { "html", "cssls", "jsonls", "ts_ls", "tailwindcss", "eslint", "gopls", "clangd", "mdx_analyzer" }

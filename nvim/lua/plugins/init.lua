@@ -86,6 +86,7 @@ return {
         "json-lsp",
         "gopls",
         "clangd",
+        "mdx-analyzer",
         "prettier",
         "stylua",
       },
@@ -135,6 +136,9 @@ return {
     build = ":TSUpdate",
     config = function()
       require("nvim-treesitter").setup {}
+
+      vim.filetype.add { extension = { mdx = "mdx" } }
+      vim.treesitter.language.register("markdown", "mdx")
 
       local langs = {
         "vim", "lua", "vimdoc", "query",
@@ -401,5 +405,14 @@ return {
     keys = {
       { "<leader>mb", "<cmd>MarkdownPreviewToggle<cr>", ft = "markdown", desc = "Markdown preview in browser (toggle)" },
     },
+  },
+
+  {
+    "Julian/lean.nvim",
+    ft = "lean",
+    dependencies = { "nvim-lua/plenary.nvim" },
+    init = function()
+      vim.g.lean_config = { mappings = true, lsp = { enable = vim.fn.executable "lean" == 1 } }
+    end,
   },
 }
