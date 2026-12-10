@@ -101,7 +101,7 @@ td() {
 }
 
 change-manager() {
-  set -e
+  setopt localoptions errexit
 
   echo "Select package manager:"
   echo "1) npm"
@@ -114,6 +114,7 @@ change-manager() {
     rm -rf node_modules \
       package-lock.json \
       pnpm-lock.yaml \
+      bun.lock \
       bun.lockb
   }
 
@@ -176,3 +177,5 @@ if [ -x "$HOME/.todo.sh" ]; then
   "$HOME/.todo.sh" display
   echo ""
 fi
+export PATH="$HOME/.avm/bin:$PATH"
+[ -f "$HOME/.zshrc.local" ] && source "$HOME/.zshrc.local"
