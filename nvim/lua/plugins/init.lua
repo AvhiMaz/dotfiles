@@ -232,59 +232,28 @@ return {
       { "<leader>e", "<cmd>Oil<cr>" },
     },
     config = function()
-      local oil = require "oil"
-      oil.setup {
+      require("oil").setup {
         default_file_explorer = true,
+        columns = {
+          { "permissions", highlight = "GruvboxGray" },
+          { "size", highlight = "GruvboxYellow" },
+          { "mtime", format = "%b %d %H:%M", highlight = "GruvboxBlue" },
+          "icon",
+        },
         view_options = { show_hidden = true },
-        win_options = { signcolumn = "yes:2" },
-        preview_win = { update_on_cursor_moved = false, preview_method = "fast_scratch" },
+        win_options = {
+          signcolumn = "yes:2",
+          winbar = "%!v:lua.oil_winbar()",
+          winhighlight = "SignColumn:Normal,WinBar:Normal,WinBarNC:Normal",
+        },
       }
-      require("oil-git-status").setup {}
-
-      local util = require "oil.util"
-      local opening
-
-      local function auto_preview()
-        if vim.bo.filetype ~= "oil" or not vim.b.oil_ready or util.is_visual_mode() then
-          return
-        end
-        if opening and vim.uv.now() - opening < 1000 then
-          return
-        end
-        local entry = oil.get_cursor_entry()
-        local dir = oil.get_current_dir()
-        if not entry or (dir and not vim.uv.fs_stat(dir .. entry.name)) then
-          return
-        end
-        local preview = util.get_preview_win()
-        if preview and vim.w[preview].oil_entry_id == entry.id then
-          return
-        end
-        opening = vim.uv.now()
-        oil.open_preview(nil, function()
-          opening = nil
-          vim.schedule(auto_preview)
-        end)
+      vim.api.nvim_set_hl(0, "OilWinbarName", { fg = vim.api.nvim_get_hl(0, { name = "GruvboxFg1" }).fg, bold = true })
+      function _G.oil_winbar()
+        local dir = vim.fn.fnamemodify(require("oil").get_current_dir() or "", ":~:s?/$??")
+        local parent, name = dir:match "^(.*/)([^/]+)$"
+        return " %#GruvboxYellow#\u{f07c}  %#GruvboxGray#" .. (parent or "") .. "%#OilWinbarName#" .. (name or dir)
       end
-
-      vim.api.nvim_create_autocmd("User", {
-        pattern = "OilEnter",
-        callback = vim.schedule_wrap(function(args)
-          if vim.api.nvim_get_current_buf() == args.data.buf then
-            auto_preview()
-          end
-        end),
-      })
-
-      vim.api.nvim_create_autocmd("BufWinEnter", {
-        pattern = "oil://*",
-        callback = vim.schedule_wrap(auto_preview),
-      })
-
-      vim.api.nvim_create_autocmd("CursorMoved", {
-        pattern = "oil://*",
-        callback = auto_preview,
-      })
+      require("oil-git-status").setup {}
     end,
   },
 
